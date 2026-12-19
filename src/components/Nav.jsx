@@ -1,26 +1,38 @@
-import { Link } from "react-router-dom";
-import NavAnchor from "./NavAnchor";
+const LINKS = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "contact", label: "Contact" },
+];
 
-export default function Nav() {
+export default function Nav({ active, onNavigate }) {
   return (
-    <header className="sticky top-4 z-40 px-4">
-      <nav
-        className="glass mx-auto flex h-14 max-w-content items-center justify-between rounded-full px-5 shadow-[0_1px_0_rgb(255_255_255/0.06)_inset,0_20px_50px_-30px_rgb(0_0_0/0.8)]"
-        aria-label="Primary"
-      >
-        <Link to="/" className="font-heading text-base font-bold text-ink">
-          Sakshi Nair
-        </Link>
-        <div className="hidden items-center gap-7 md:flex">
-          <NavAnchor id="about" className="nav-link">About</NavAnchor>
-          <NavAnchor id="projects" className="nav-link">Projects</NavAnchor>
-          <NavAnchor id="skills" className="nav-link">Skills</NavAnchor>
-          <NavAnchor id="experience" className="nav-link">Experience</NavAnchor>
-          <NavAnchor id="contact" className="nav-link">Contact</NavAnchor>
-        </div>
-        <NavAnchor id="contact" className="btn-primary !px-4 !py-2 !text-xs">
-          Contact
-        </NavAnchor>
+    <header className="fixed inset-x-0 top-0 z-40 flex justify-center px-4 pt-4 sm:px-6">
+      <nav className="glass-panel flex max-w-full items-center gap-1 overflow-x-auto rounded-full px-2 py-2 [&::-webkit-scrollbar]:hidden">
+        {LINKS.map((link) => {
+          const isActive = active === link.id;
+          return (
+            <button
+              key={link.id}
+              onClick={() => onNavigate(link.id)}
+              className="relative shrink-0 rounded-full px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wide transition-colors sm:text-sm"
+              style={{
+                color: isActive ? "rgb(255 255 255)" : undefined,
+              }}
+            >
+              {isActive && (
+                <span
+                  className="absolute inset-0 -z-10 rounded-full"
+                  style={{ background: "rgb(var(--color-violet))" }}
+                  aria-hidden="true"
+                />
+              )}
+              <span className={isActive ? "" : "text-ink-soft hover:text-ink"}>{link.label}</span>
+            </button>
+          );
+        })}
       </nav>
     </header>
   );
