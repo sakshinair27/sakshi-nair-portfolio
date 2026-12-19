@@ -161,19 +161,22 @@ have it) doesn't have this limitation, since every project page there is genuine
 
 ## Pre-launch checklist
 
-- [ ] **Replace placeholder domain** — `index.html` and `useDocumentHead.js` reference
-      `https://www.sakshinair.dev/`. Swap for your real deployed URL once you have one.
+- [x] **Replace placeholder domain** — `index.html` and `useDocumentHead.js` already reference the
+      real deployed URL, `https://sakshi-nair-portfolio.vercel.app/`, not a placeholder. Nothing to
+      change here unless you move to a custom domain, in which case update `SITE_URL` in
+      `src/hooks/useDocumentHead.js` and the `og:`/`twitter:` tags in `index.html`.
 - [ ] **Add a profile photo** (optional) — insert an `<img>` with a real `alt` attribute into
       `src/components/Hero.jsx` if you want one; none is included by design (content-first).
-- [ ] **Live demos** — `demoUrl` is `null` for all 7 projects in `src/data/projects.jsx`. If you
-      deploy any project publicly, set its `demoUrl` and a "Live demo ↗" button appears
-      automatically on both the card and the case-study page.
+- [ ] **Live demos** — `demoUrl` is `null` for all 10 projects in `src/data/projects.jsx`. None of
+      these projects currently have a public hosted demo. If you deploy any of them publicly, set
+      its `demoUrl` and a "Live demo ↗" button appears automatically on both the card and the
+      case-study page.
 - [ ] **Phone number** — not published on the site (your résumé has one; left off to avoid
       scraping). Add it to `src/components/Contact.jsx` if you want it public.
 - [ ] **Proofread project case studies** in `src/data/projects.jsx` — written from your résumé and
       GitHub READMEs; skim for accuracy before sending to recruiters.
 - [ ] **Test all links** after deploying — GitHub repos, LinkedIn, email, résumé download, and
-      clicking through to each of the 7 case-study pages.
+      clicking through to each of the 10 case-study pages.
 - [ ] **Run a Lighthouse check** (Chrome DevTools → Lighthouse) after deploying — a Vite/React
       build like this typically scores well, but it's worth confirming (React does add real JS
       weight compared to the plain-HTML version — ~270KB before gzip — which mostly matters on
