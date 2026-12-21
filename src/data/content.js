@@ -77,9 +77,10 @@ export const PROJECTS = [
     name: "Juno — Memory-Augmented Assistant",
     tag: "LLM Systems",
     description:
-      "A voice + chat personal assistant with long-term memory. An LLM-judged fact reconciliation layer over pgvector raised conflict-resolution accuracy from 0% to 90% on held-out cases, and a memory-poisoning screen blocked 14/14 injected facts with zero false positives. Moving memory writes to an ordered background worker cut time-to-reply 44% (14.2s → 8.0s).",
-    skills: ["LangGraph", "pgvector", "RAG", "Langfuse"],
-    link: "https://github.com/sakshinair27",
+      "A voice + chat personal assistant with long-term memory. An LLM-judged fact reconciliation layer over pgvector raised conflict-resolution accuracy from 0% to 90% on held-out cases, and a memory-poisoning screen blocked 14/14 injected facts with zero false positives. Streaming replies and a faster router cut median time to first words 52% (3.59s → 1.71s), and an MCP server lets other agents use the same screened memory.",
+    skills: ["LangGraph", "pgvector", "RAG", "MCP", "Langfuse"],
+    link: "https://github.com/sakshinair27/juno-memory-assistant",
+    demo: "https://sakshinair27.github.io/juno-memory-assistant/",
   },
   {
     name: "MarketPulse AI",

@@ -16,12 +16,14 @@ export default function TiltCard({ project }) {
     setStyle({ transform: "perspective(900px) rotateX(0) rotateY(0) translateY(0) scale(1)" });
   }
 
+  // With a demo there are two links, so the card itself can't be one (links can't nest).
+  const Card = project.demo ? "div" : "a";
+  const cardLink = project.demo ? {} : { href: project.link, target: "_blank", rel: "noreferrer" };
+
   return (
-    <a
+    <Card
       ref={ref}
-      href={project.link}
-      target="_blank"
-      rel="noreferrer"
+      {...cardLink}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       className="glass-panel block w-full rounded-2xl p-6 transition-transform duration-150 ease-out hover:border-accent/50"
@@ -39,7 +41,18 @@ export default function TiltCard({ project }) {
           </span>
         ))}
       </div>
-      <span className="mt-4 inline-block text-xs font-semibold text-accent">View on GitHub →</span>
-    </a>
+      {project.demo ? (
+        <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold text-accent">
+          <a href={project.demo} target="_blank" rel="noreferrer" className="hover:underline">
+            Try the interactive demo →
+          </a>
+          <a href={project.link} target="_blank" rel="noreferrer" className="hover:underline">
+            View on GitHub →
+          </a>
+        </div>
+      ) : (
+        <span className="mt-4 inline-block text-xs font-semibold text-accent">View on GitHub →</span>
+      )}
+    </Card>
   );
 }
